@@ -6,22 +6,22 @@ description: 'Where the components live, how a page uses them and which rules th
 
 ## Where things live
 
-| Path                           | What it holds                                                                                                               |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `packages/ui/src`              | `@iffday/ui`: every interactive control, built on Base UI, with the tokens in `tokens.css` and their styles in `styles.css` |
-| `apps/web/src/kit.tsx`         | Page blocks: posters, film tiles, shelves, section headers, stats, the action panel, histograms                             |
-| `apps/web/src/review-card.tsx` | Reviews, short reviews and the Like button                                                                                  |
-| `apps/web/src/components.tsx`  | Programme cards, the score summary, the rating input and the spoiler shield                                                 |
-| `apps/web/src/film-media.tsx`  | Film banners, poster choice and the poster gallery                                                                          |
-| `apps/web/src/design.css`      | The design layer: it imports the partials in `styles/` and loads after the older `styles.css`                               |
+| Path                           | What it holds                                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ui/src`              | `@iffday/ui`: every interactive control, with the tokens in `tokens.css` and their styles in `styles.css`. The React controls on Base UI are `@iffday/ui/react/base-ui` |
+| `apps/web/src/kit.tsx`         | Page blocks: posters, film tiles, shelves, section headers, stats, the action panel, histograms                                                                         |
+| `apps/web/src/review-card.tsx` | Reviews, short reviews and the Like button                                                                                                                              |
+| `apps/web/src/components.tsx`  | Programme cards, the score summary, the rating input and the spoiler shield                                                                                             |
+| `apps/web/src/film-media.tsx`  | Film banners, poster choice and the poster gallery                                                                                                                      |
+| `apps/web/src/design.css`      | The design layer: it imports the partials in `styles/` and loads after the older `styles.css`                                                                           |
 
 ## On a page
 
-A page in `apps/web/src/pages/` imports controls from `@iffday/ui` and blocks from the files above, and takes every string from a message key. This site writes the same imports as `@iffday/web/src/kit`, the package path of `../kit`.
+A page in `apps/web/src/pages/` imports controls from `@iffday/ui/react/base-ui` and blocks from the files above, and takes every string from a message key. This site writes the same imports as `@iffday/web/src/kit`, the package path of `../kit`.
 
 ```tsx
 import { useT } from '@iffday/i18n';
-import { Button } from '@iffday/ui';
+import { Button } from '@iffday/ui/react/base-ui';
 import { FilmTile, SectionHeader, Shelf } from '../kit';
 import type { Entry } from '../types';
 
