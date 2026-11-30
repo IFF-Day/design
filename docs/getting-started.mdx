@@ -6,14 +6,14 @@ description: 'Where the components live, how a page uses them and which rules th
 
 ## Where things live
 
-| Path                           | What it holds                                                                                                                                                           |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/ui/src`              | `@iffday/ui`: every interactive control, with the tokens in `tokens.css` and their styles in `styles.css`. The React controls on Base UI are `@iffday/ui/react/base-ui` |
-| `apps/web/src/kit.tsx`         | Page blocks: posters, film tiles, shelves, section headers, stats, the action panel, histograms                                                                         |
-| `apps/web/src/review-card.tsx` | Reviews, short reviews and the Like button                                                                                                                              |
-| `apps/web/src/components.tsx`  | Programme cards, the score summary, the rating input and the spoiler shield                                                                                             |
-| `apps/web/src/film-media.tsx`  | Film banners, poster choice and the poster gallery                                                                                                                      |
-| `apps/web/src/design.css`      | The design layer: it imports the partials in `styles/` and loads after the older `styles.css`                                                                           |
+| Path                           | What it holds                                                                                                                                                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/ui/src`              | `@iffday/ui`: every interactive control, with the tokens in `tokens.css` and their styles in `styles.css`, in [three versions](https://design.iff.day/versions): `@iffday/ui/react/base-ui` (the site's), `@iffday/ui/react/ui-sdk` and `@iffday/ui/solid/ui-sdk` |
+| `apps/web/src/kit.tsx`         | Page blocks: posters, film tiles, shelves, section headers, stats, the action panel, histograms                                                                                                                                                                   |
+| `apps/web/src/review-card.tsx` | Reviews, short reviews and the Like button                                                                                                                                                                                                                        |
+| `apps/web/src/components.tsx`  | Programme cards, the score summary, the rating input and the spoiler shield                                                                                                                                                                                       |
+| `apps/web/src/film-media.tsx`  | Film banners, poster choice and the poster gallery                                                                                                                                                                                                                |
+| `apps/web/src/design.css`      | The design layer: it imports the partials in `styles/` and loads after the older `styles.css`                                                                                                                                                                     |
 
 ## On a page
 
@@ -42,7 +42,8 @@ export function Wanted({ films }: { films: Entry[] }) {
 
 ## Rules with tests
 
-- Web code renders no native `<button>`, `<input>`, `<select>`, `<form>` or other interactive element, and never imports `@base-ui` directly: `tests/ui-boundary.test.ts` checks every file in `apps/web/src`.
+- Web code renders no native `<button>`, `<input>`, `<select>`, `<form>` or other interactive element, and never imports `@base-ui` or `@ui-sdk` directly: `tests/ui-boundary.test.ts` checks every file in `apps/web/src` and in every Solid app.
+- The three versions draw the same markup for the one stylesheet: `tests/ui-parity.dom.test.ts` compares every component, in each state, across them.
 - Every message key in `en.json` is used somewhere, English text contains no Chinese, no middle dot and no em dash, and published translations are complete: `tests/translation-catalog.test.ts`.
 - Stylesheets write type, weight, motion and brand colours as tokens: a font size in px, a numeric weight, a raw curve, a duration under a second or a hex value that a brand token already names fails `tests/design-tokens.test.ts`, and so does an inline `fontSize` or `fontWeight`.
 - Stylesheets place controls and never restyle them: a rule outside `@iffday/ui` may set a field’s or a button’s width, flex, margins, grid place, position and display, and anything else (fill, border, padding, type, height) fails `tests/ui-boundary.test.ts`. Use the size, shape and variant props, [InputGroup](https://design.iff.day/components/input-group), or the `--field` tokens.

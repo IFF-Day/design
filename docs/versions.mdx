@@ -1,0 +1,26 @@
+---
+title: 'Three versions'
+group: 'Start'
+description: 'Every control in React on Base UI, React on UI SDK and Solid on UI SDK, side by side, drawn by one stylesheet.'
+---
+
+## Every control
+
+`@iffday/ui` comes in three versions with the same components and the same props: React on Base UI, which the site uses, React on UI SDK, and Solid on UI SDK. One stylesheet draws them all: it keys on the package's own class names and data attributes and on the states both libraries name alike. Each line below is the same specimen in the three versions; every control is live.
+
+<Example name="versions/all" stage="fill" />
+
+## Imports
+
+The path names the framework and the behaviour library; there is no bare `@iffday/ui`. The two React versions take the same props, so a page moves between them by its import alone. The Solid version writes `class`, passes a trigger as a function of the props to spread onto it, and runs a menu item with `onSelect`.
+
+```tsx
+import { Button, Select } from '@iffday/ui/react/base-ui'; // React on Base UI
+import { Button, Select } from '@iffday/ui/react/ui-sdk'; // React on UI SDK
+import { Button, Select } from '@iffday/ui/solid/ui-sdk'; // Solid on UI SDK
+import '@iffday/ui/styles.css'; // one stylesheet for all three
+```
+
+## Kept the same by a test
+
+`tests/ui-parity.dom.test.ts` renders every component in each state (default, disabled, checked, open, invalid, every size and variant) in all three versions and compares what a stylesheet can see of each: every element's tag, its classes and the attributes some selector tests on it. Where UI SDK names a state differently, its parts add the attribute the stylesheet reads, such as `data-popup-open` on an open trigger and `data-active` on the chosen tab. The few differences no selector sees, such as UI SDK's checkbox being a native button, are listed in the test with their reasons.
