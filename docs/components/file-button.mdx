@@ -1,0 +1,16 @@
+---
+title: 'FileButton'
+group: 'Controls'
+description: 'A button that opens the file picker and hands over the file chosen, for an upload.'
+---
+
+## Example
+
+A [Button](https://design.iff.day/components/button) that opens the system’s file picker and hands over the one file chosen, through `onFile`. `accept` lists the MIME types the picker offers. The file input beside it is hidden from sight and from the keyboard; the button is the control, and takes Button’s `variant` and `size`.
+
+<Example name="components/file-button/basic" height={120} />
+
+## Usage
+
+- Check the file’s type and size in `onFile` before it is sent, and say what was wrong next to the button.
+- While the file uploads, keep the label and set `disabled` and `aria-busy`.
