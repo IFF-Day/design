@@ -1,0 +1,16 @@
+---
+title: 'TagInput'
+group: 'Controls'
+description: 'Several options as pills in one field: pick from a list, add a new one, remove one.'
+---
+
+## Example
+
+Several values in one field, each drawn as a [Pill](https://design.iff.day/components/pill) with a button that removes it; Backspace in the empty input removes the last one. Typing filters the list, or asks `load` like [Combobox](https://design.iff.day/components/combobox). With `onCreate`, a name nobody has used yet can be added: the list offers Add, and `onCreate` gives back the new value (or nothing, to keep the name as typed).
+
+<Example name="components/tag-input/basic" height={260} />
+
+## Usage
+
+- Values keep the order they were added in. `labelOf` names a value that is not among the options, such as one added earlier.
+- Without `onCreate`, only listed options can be picked.
