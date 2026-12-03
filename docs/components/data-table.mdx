@@ -26,5 +26,6 @@ description: 'Rows of records in columns that sort, for the operations UI. Solid
 ## Usage
 
 - Rows are set apart by a hairline, with no stripes and no box around the table. A row is tinted under the pointer. Put a real link in the row, usually its name; with `onRowClick` the whole row opens it too, while links and buttons inside it keep their own click.
+- `current` names the row whose record is open beside the table; it keeps the tint and `aria-current`.
 - The heading row sticks to the top of the window, or under a page’s own sticky bar when the page sets `--ui-table-sticky-top`. On a screen 720px wide or less a wide table scrolls sideways inside its own box.
 - It runs on TanStack Table’s core (`@tanstack/table-core`) with a Solid 2 binding of its own. There is no React version; the admin’s React pages keep their own table.
