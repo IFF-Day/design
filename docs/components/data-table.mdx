@@ -1,0 +1,30 @@
+---
+title: 'DataTable'
+group: 'Controls'
+description: 'Rows of records in columns that sort, for the operations UI. Solid only.'
+---
+
+## Example
+
+`DataTable` lays records out in columns. Each column has an `id`, a `header` and a `cell` that draws a row’s value; a column with `sortBy` sorts when its heading is pressed, and the heading says which way with `aria-sort` and an arrow. A third press returns the rows to their own order. Strings sort in the reader’s language with numbers inside them read as numbers, and an empty value stays last either way. Sorting lives in the table, not the address.
+
+<Example name="components/data-table/films" stage="fill" />
+
+## Columns
+
+- `align="end"` for numbers: they line up on the right in tabular figures, and so does the heading.
+- `descFirst` sorts the largest first on the first press, as years and counts usually want.
+- `width` is a hint in any CSS length; columns without one share what is left.
+
+## States
+
+- `loading` draws skeleton rows (`loadingRows`, eight by default) under the real headings, so nothing moves when the rows arrive.
+- `busy` dims the rows while they are read again, and sets `aria-busy`.
+- `empty` is shown across the table when there is no row, such as an `Empty`.
+- `density="compact"` tightens the rows of a long list.
+
+## Usage
+
+- Rows are set apart by a hairline, with no stripes and no box around the table. A row is tinted under the pointer. Put a real link in the row, usually its name; with `onRowClick` the whole row opens it too, while links and buttons inside it keep their own click.
+- The heading row sticks to the top of the window, or under a page’s own sticky bar when the page sets `--ui-table-sticky-top`. On a screen 720px wide or less a wide table scrolls sideways inside its own box.
+- It runs on TanStack Table’s core (`@tanstack/table-core`) with a Solid 2 binding of its own. There is no React version; the admin’s React pages keep their own table.
