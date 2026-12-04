@@ -1,14 +1,15 @@
 ---
 title: 'Typography'
 group: 'Foundations'
-description: 'Archivo, a variable sans, and DM Mono; Chinese text uses the system fonts.'
+description: 'Switzer for text, Archivo for the brand, DM Mono for codes; Chinese uses the system fonts.'
 ---
 
 ## Typefaces
 
-Latin text is set in Archivo, a sans serif that varies in width from 62 to 125 and in weight from 100 to 900. Numbers and codes use DM Mono. Both are licensed under the SIL OFL and served from `apps/web/public/fonts/`, Latin characters only. Chinese text loads no web font and falls back through the system fonts: PingFang SC, Hiragino Sans GB, Noto Sans CJK SC and Microsoft YaHei.
+Latin text is set in Switzer, a Swiss grotesque with weights from 100 to 900, licensed under the ITF Free Font License. Archivo, a sans serif that varies in width from 62 to 125 and in weight from 100 to 900, is the brand face: display titles and the brand’s own words, through `--font-brand`. It also sets the letters Switzer lacks, such as Vietnamese ones, so a Vietnamese page is set in Archivo throughout. Codes use DM Mono. Archivo and DM Mono are licensed under the SIL OFL. All three are served from `apps/web/public/fonts/`; Switzer’s files are Fontshare’s own, since its licence allows no subsetting or conversion. Chinese text loads no web font and falls back through the system fonts: PingFang SC, Hiragino Sans GB, Noto Sans CJK SC and Microsoft YaHei.
 
-- Aa **Archivo** `--font-sans`
+- Aa **Switzer** `--font-sans`
+- Aa **Archivo** `--font-brand`
 - Aa **DM Mono** `--font-mono`
 
 ## Weights
@@ -23,7 +24,7 @@ Five weights, each a token. Regular is for text and medium for titles and emphas
 
 ## Widths
 
-`font-stretch` runs from 62% to 125%. The site uses only the default 100% so far; the narrow widths would suit long titles on posters and banners.
+Archivo’s `font-stretch` runs from 62% to 125%. The site uses only the default 100% so far; the narrow widths would suit long titles on posters and banners. Switzer has one width.
 
 - The Handmaiden `62%`
 - The Handmaiden `75%`
@@ -52,5 +53,5 @@ Sizes are named by what the text is, from micro labels to display titles. The ba
 ## Usage
 
 - Small interface text is never set in capitals or small caps. Rank comes from size, weight and color.
-- Archivo’s `@font-face` covers Latin characters only. Where Chinese falls back to a system font the weights differ, so check mixed-script titles in both languages.
+- The web fonts cover Latin characters only. Where Chinese falls back to a system font the weights differ, so check mixed-script titles in both languages.
 - Numbers compared side by side take `font-variant-numeric: tabular-nums`, as Stats and count badges do.
