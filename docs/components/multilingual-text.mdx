@@ -1,0 +1,20 @@
+---
+title: 'MultilingualText'
+group: 'Controls'
+description: 'One field of a record in many languages, switched in place. Solid only.'
+---
+
+## Example
+
+One field of a record in many languages, inside a thin border. The field's name sits at the start of the head, the language it shows and the field's own `actions` at the end, and the text in that language under them, which leads. The text carries its language as `lang`; a language without one shows `empty` instead.
+
+<Example name="components/multilingual-text/description" stage="fill" />
+
+## Languages
+
+Each of `languages` gives a code, its name in the reader's language, `otherNames` and the field's text. The picker is a searchable [Select](https://design.iff.day/components/select): every language shows its text on a quieter line, and a search finds a language by its name, any of its other names or its text. The page keeps which language is shown (`language`, `onLanguageChange`), so each field switches on its own.
+
+## Usage
+
+- The Management pages show a record's names and descriptions with it, an edit button as the action, and an error or hint about the text as its children.
+- Solid only, as the picker's search is.
