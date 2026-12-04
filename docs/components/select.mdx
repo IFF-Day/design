@@ -16,6 +16,10 @@ Options are `SelectOption` children. `Select` reads their values and labels and 
 
 <Example name="components/select/inline" />
 
+## Search
+
+In the Solid version, `searchable` puts a search field at the top of the list. It matches each option's label, its `keywords` and its `description`, ignoring case and accents, and marks what matched. A `description` is a quieter line under the label, cut to one line; when the match is further in, the line starts just before it. When only a keyword matched, it shows beside the label, so the reader sees why the option is there. The Management panel's language pickers use it: each language shows its text, and a search finds a language by its name in the interface, its own name, its English name or the text. There is no React version yet.
+
 ## Usage
 
 - Values are strings. Numbers work too, but `onValueChange` receives a string; convert it back where needed.

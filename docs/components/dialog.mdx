@@ -13,5 +13,6 @@ On wide screens the dialog is centred and at most 560px wide. Below 768px the sa
 ## Usage
 
 - `title` is required: it is the dialog’s accessible name. Put explanations in `description`.
+- The description reads as the title’s second line: the same size and weight straight under it, in grey, so the two make one heading in two tones. Keep it short, such as the name of what the dialog edits.
 - Make Cancel a `DialogClose`, so you do not manage `open` for it.
 - Pass `open` and `onOpenChange` to control it; when one button opens it, `trigger` is enough.
