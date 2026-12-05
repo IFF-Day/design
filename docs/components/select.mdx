@@ -1,7 +1,7 @@
 ---
 title: 'Select'
 group: 'Controls'
-description: 'A dropdown whose options are SelectOption children, as a field or inline in a row of filters.'
+description: 'A dropdown whose options are SelectOption children, as a field or inline in a row of filters, searchable, or grouped with NestedSelect.'
 ---
 
 ## Example
@@ -22,8 +22,19 @@ In the Solid version, `searchable` puts a search field at the top of the list. I
 
 An option's `mark` is a short quiet word after its label, in the list and in the field while the option is chosen; the language pickers mark a text the AI translated with AI. Solid only.
 
+<Example name="components/select/search" height={40} />
+
+## Groups
+
+`NestedSelect` chooses from groups of options, such as countries and their cities. The popup lists the `groups`; a group opens its options in the same popup, in place of the groups, under a row back to them. A search field at the top finds any option across every group by its label or `keywords`, and any group by its name; found options name their group on a quieter line, and Enter picks the first one. It opens on the group of the chosen option.
+
+The search field takes focus when the popup opens, and typing goes to it from anywhere in the list, so the arrows move through the list and letters keep searching. Right opens a group; Left, or Backspace with nothing typed, goes back to the groups. Solid only.
+
+<Example name="components/select/city" height={40} />
+
 ## Usage
 
 - Values are strings. Numbers work too, but `onValueChange` receives a string; convert it back where needed.
 - An empty string can stand for All or None: the poster language filter and No rating both do this.
 - With a handful of options that readers should see at once, consider `Tabs` or a row of buttons.
+- The Management pages pick a festival's or a place's city with `NestedSelect`: countries, then their cities, found by any of a city's names.
