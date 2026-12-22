@@ -1,22 +1,23 @@
 ---
 title: 'Avatar'
 group: 'Film and community'
-description: "A person's picture in a circle, or their initial on a color derived from them, the same on every page."
+description: 'A round picture: an account’s own or its default avatar, or a figure for a person without a photo.'
 ---
 
 ## Example
 
-`Avatar` shows the person's picture from `src`, cropped to the circle. Without one it draws the first letter of the name on one of six brand colors, chosen by hashing `seed` (usually the user ID), so a person has the same color on every page. The light grey ground takes dark text and the others light text. `size` is `xs` (20px), `sm` (28px), `base` (36px), `lg` (56px) or `xl` (112px), from the `--avatar-*` tokens; the letter is 42% of the diameter.
+`Avatar` shows the picture from `src`, cropped to the circle. An account always has one: the picture it uploaded, else its default avatar, an image the API names in `avatarUrl` (an emoji artwork on a soft color, chosen with the account’s default name). The web shows `avatarUrl` as it is and never draws a stand-in of its own. `size` is `xs` (20px), `sm` (28px), `base` (36px), `lg` (56px) or `xl` (112px), from the `--avatar-*` tokens.
 
 <Example name="components/avatar/basic" />
 
-## Picture
+## Without a photo
 
-With `src` the picture fills the circle, cropped to cover it, and its `alt` is the name. A picture that fails to load gives way to the initial, so a missing file never leaves a broken image. On iff.day people's pictures come from `avatarUrl` in the API, on user.filmcdn.com.
+People in the catalogue, such as directors, jury members and award winners, often have no photo. Without `src` the avatar draws a figure on one of six brand colors, chosen by hashing `seed` (usually the ID), so a person has the same color on every page. The light grey ground takes a dark figure and the others a light one. No avatar draws initials.
 
-<Example name="components/avatar/picture" />
+<Example name="components/avatar/no-photo" />
 
 ## Usage
 
 - Pass `seed` rather than relying on the name: otherwise a new display name changes the color.
-- The avatar is decoration and carries `aria-hidden`; write the name beside it, as reviews do.
+- The avatar is decoration and carries `aria-hidden`; write the name beside it, as reviews do. An account without a name of its own goes by its default name, which the API gives in the reader's language (`actor.defaultName`).
+- A picture that fails to load leaves the colored circle; there is no other stand-in.

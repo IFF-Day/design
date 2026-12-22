@@ -16,6 +16,12 @@ A festival premiere with no IFFDAY ratings yet still shows the score the other p
 
 <Example name="components/combined-score/external-only" />
 
+## While readers’ ratings are off
+
+With the `ratings` switch off, as in 1.0, readers give no stars and the site shows none of theirs. The IFFDAY row goes, and the line and the explanation speak only of the other platforms.
+
+<Example name="components/combined-score/ratings-off" />
+
 ## Usage
 
 Pass `combined` from `GET /films/:id/rating`. Film pages and festival entry pages put it in the sidebar above the [RatingHistogram](https://design.iff.day/components/rating-histogram); entry pages title that one This edition, since an entry’s own score only counts IFFDAY ratings given there.
