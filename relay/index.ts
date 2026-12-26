@@ -1,6 +1,7 @@
 // Turns the iffday GitHub App's webhooks for the private repository (the
-// secret SOURCE_REPOSITORY) into runs of this repository's CI workflow: a push to main or release, or a pull request
-// opened or updated. Pushes that only touch documentation start nothing.
+// secret SOURCE_REPOSITORY) into runs of this repository's CI workflow: a push to main, or a pull request
+// opened or updated. Pushes that only touch documentation start nothing, and so do pushes to release,
+// which the workflow moves itself once production runs a commit.
 
 interface Env {
   APP_ID: string;
@@ -44,11 +45,9 @@ function runFor(event: string | null, payload: any, env: Env): Run | null {
   if (!env.SOURCE_REPOSITORY || payload.repository?.full_name !== env.SOURCE_REPOSITORY)
     return null;
   if (event === 'push') {
-    const target = { 'refs/heads/main': 'main', 'refs/heads/release': 'release' }[
-      payload.ref as string
-    ] as Run['target'] | undefined;
-    if (!target || payload.deleted || documentationOnly(payload.commits)) return null;
-    return { sha: payload.after, target, pr: '' };
+    if (payload.ref !== 'refs/heads/main' || payload.deleted || documentationOnly(payload.commits))
+      return null;
+    return { sha: payload.after, target: 'main', pr: '' };
   }
   if (
     event === 'pull_request' &&
