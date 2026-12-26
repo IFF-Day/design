@@ -310,8 +310,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: staging
+    # A dry run changes nothing, so it neither waits for a deploy nor takes the
+    # place of one that is waiting.
     concurrency:
-      group: staging
+      group: ${{ inputs.dry_run && format('dry-{0}', github.run_id) || 'staging' }}
       cancel-in-progress: false
     defaults:
       run:
@@ -356,8 +358,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
+    # A dry run changes nothing, so it neither waits for a deploy nor takes the
+    # place of one that is waiting.
     concurrency:
-      group: production
+      group: ${{ inputs.dry_run && format('dry-{0}', github.run_id) || 'production' }}
       cancel-in-progress: false
     defaults:
       run:
