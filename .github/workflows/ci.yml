@@ -308,7 +308,7 @@ jobs:
     needs: result
     if: ${{ !cancelled() && inputs.target == 'main' && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.newest == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     environment: staging
     # A dry run changes nothing, so it neither waits for a deploy nor takes the
     # place of one that is waiting.
@@ -356,7 +356,7 @@ jobs:
     needs: result
     if: ${{ !cancelled() && (inputs.target == 'main' || inputs.target == 'release') && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.newest == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     environment: production
     # A dry run changes nothing, so it neither waits for a deploy nor takes the
     # place of one that is waiting.
