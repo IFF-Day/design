@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       deploy_all:
-        description: Deploy everything, not only what the commit changes
+        description: Deploy everything, not only what the commit changes, and deploy again what is already deployed
         type: boolean
         default: false
       allow_destructive_migrations:
@@ -402,6 +402,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DRY_RUN: ${{ inputs.dry_run }}
+          DEPLOY_ALL: ${{ inputs.deploy_all }}
           ALLOW_DESTRUCTIVE_MIGRATIONS: ${{ inputs.allow_destructive_migrations }}
         run: bash scripts/ci.sh deploy production
       - if: always()
