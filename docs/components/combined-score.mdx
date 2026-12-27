@@ -1,27 +1,28 @@
 ---
 title: 'CombinedScore'
 group: 'Film and community'
-description: 'A film’s overall score out of 10: IFFDAY’s share against the other platforms, each with its own rating.'
+description: 'A film’s overall score out of 10, and each platform’s own rating with how many people gave each score.'
 ---
 
 ## Example
 
-The overall score out of 10 sits at the top, with how much of it comes from IFFDAY. Below it, one row per source: IFFDAY with its number of raters, then each platform in its own scale (stars out of 5, a score out of 10 or 100, a Tomatometer percentage) with its count and its share of the score. A platform with too few ratings is listed in grey as not counted.
+The overall score out of 10 sits at the top. Below it, one row per platform: its name, which links to the film there, how many people rated it, and its rating in its own scale (stars out of 5, a score out of 10 or 100, a Tomatometer percentage).
 
 <Example name="components/combined-score/basic" />
 
-## Without IFFDAY ratings
+## How many people gave each score
 
-A festival premiere with no IFFDAY ratings yet still shows the score the other platforms give, and says so. Under five IFFDAY raters the line says how many there are.
+Some platforms say it. Their rows draw it small beside the rating, and the two are one button that opens a chart under the row. Several rows can be open at once, and all start closed. A row without it has nothing in its place.
 
-<Example name="components/combined-score/external-only" />
+- The columns are the platform’s own steps, never converted: ten scores on IMDb, five stars on Douban, four ranges on Filmarks. A step nobody gave draws no bar.
+- Up to five steps show every percentage. With more, only the highest does until a bar is pointed at or tapped, which also puts how many people gave that score in place of the row’s count, where the platform says it.
 
-## While readers’ ratings are off
+## Too few ratings
 
-In 1.0 readers give no stars and the site shows none of theirs. The IFFDAY row goes, and the line and the explanation speak only of the other platforms.
+A premiere few people have rated has no overall score yet, and still lists its platforms.
 
-<Example name="components/combined-score/ratings-off" />
+<Example name="components/combined-score/too-few" />
 
 ## Usage
 
-Pass `combined` from `GET /films/:id/rating`. Film pages and festival entry pages put it in the sidebar above the [RatingHistogram](https://design.iff.day/components/rating-histogram); entry pages title that one This edition, since an entry’s own score only counts IFFDAY ratings given there.
+Pass `combined` from `GET /films/:id/rating`. Film pages and festival entry pages put it in the sidebar. Neither the component nor the endpoint says how the score is worked out.
