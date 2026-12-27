@@ -1,14 +1,20 @@
 ---
 title: 'Poster'
 group: 'Film and community'
-description: 'The poster for the reader’s language, the title on a tint without one, a blank card without a film.'
+description: 'The cover for the reader’s language, a poster or a still, the title on a tint without one, a blank card without a film.'
 ---
 
 ## Which poster
 
-A film often has dozens of posters. `Poster` picks in this order: the poster the festival entry chose, the main poster for the reader’s language (for Simplified Chinese readers `zh-hans`, `zh-cn` and `zh-sg`, then `zh`), the film’s main poster, and last the entry’s own `posterUrl`. Traditional Chinese readers are never shown a Simplified or `zh` poster.
+A film often has dozens of posters. `Poster` shows the `cover` the API chose for the reader: the poster the festival entry chose, the cover for the reader’s language (for Simplified Chinese readers `zh-hans`, `zh-cn` and `zh-sg`, then `zh`), the film’s cover, its first poster, and for a film without a poster its first still. Without a `cover` it picks the same way from `posters`, and last takes the entry’s own `posterUrl`. Traditional Chinese readers are never shown a Simplified or `zh` poster.
 
 <Example name="components/poster/sizes" />
+
+## A still as the cover
+
+A still chosen as the cover fills the 2:3 frame; the frame cuts it and the file stays whole. Its framing point, the centre of its subject, places it (`object-position`); a still without one is centred. A poster is drawn as it is.
+
+<Example name="components/poster/still" />
 
 ## No poster
 
