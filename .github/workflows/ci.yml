@@ -7,12 +7,11 @@ name: CI
 # the commit, the repository and the IDs show as ***.
 #
 # A main commit that passes is deployed to production and staging at once, and
-# rebuilds design.iff.day and docs/ here when it changes them. A run started by
-# hand for release deploys a commit to production alone, one for staging to
-# staging alone; a push to release
-# deploys nothing, so the run the relay starts for one does nothing. The deploy
-# secrets sit in the environments staging, production and design, which only
-# this repository's main branch can use.
+# rebuilds design.iff.day and docs/ here when it changes them. A run for release
+# deploys a commit to production alone (started by hand, or by the one before
+# it to bring main's newest commit), one for staging to staging alone. The
+# deploy secrets sit in the environments staging, production and design, which
+# only this repository's main branch can use.
 run-name: CI
 on:
   workflow_dispatch:
@@ -58,7 +57,7 @@ jobs:
   # A commit that already passed (on main or in its pull request) goes to
   # production or staging alone without being checked again.
   gate:
-    if: (inputs.target == 'release' && github.actor != 'iffday[bot]') || inputs.target == 'staging'
+    if: inputs.target == 'release' || inputs.target == 'staging'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -93,7 +92,7 @@ jobs:
 
   checks:
     needs: gate
-    if: ${{ !cancelled() && !(inputs.target == 'release' && github.actor == 'iffday[bot]') && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
+    if: ${{ !cancelled() && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -122,7 +121,7 @@ jobs:
 
   account:
     needs: gate
-    if: ${{ !cancelled() && !(inputs.target == 'release' && github.actor == 'iffday[bot]') && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
+    if: ${{ !cancelled() && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -153,7 +152,7 @@ jobs:
 
   test:
     needs: gate
-    if: ${{ !cancelled() && !(inputs.target == 'release' && github.actor == 'iffday[bot]') && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
+    if: ${{ !cancelled() && needs.gate.result != 'failure' && needs.gate.outputs.verified != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -187,13 +186,17 @@ jobs:
   # The commit's overall result, which the release gate looks for.
   result:
     needs: [gate, checks, account, test]
-    # Nothing for a push to release: production already runs what CI moves it to.
-    if: ${{ always() && !(inputs.target == 'release' && github.actor == 'iffday[bot]') }}
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # To see whether a run that deploys production alone is waiting or running.
+    permissions:
+      contents: read
+      actions: read
     outputs:
       passed: ${{ steps.verdict.outputs.passed }}
       newest: ${{ steps.order.outputs.newest || 'true' }}
+      production: ${{ steps.order.outputs.production || 'true' }}
     steps:
       - name: Read the commit
         run: |
@@ -235,15 +238,30 @@ jobs:
       # A main commit that main has since moved past with code changes leaves its
       # deploys to the newer commit's run. Settled here, before the deploys wait
       # for their turn: an older commit waiting would take a newer one's place.
+      # Production is also left to a run that deploys it alone while one waits or
+      # runs (a rehearsed migration, say): main's runs would only take its place,
+      # and it brings main's newest commit when it is done.
       - id: order
-        if: inputs.target == 'main' && !inputs.dry_run
+        if: inputs.target == 'main' && !inputs.dry_run && !inputs.allow_destructive_migrations
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
+          RUNS_TOKEN: ${{ github.token }}
         run: |
           newer=$(gh api "repos/$SOURCE/compare/$SHA...main" --jq \
             'if .status == "ahead" then [(.files // [])[].filename | select((startswith("research/") or endswith(".md")) | not)] | length else 0 end' || true)
           if [ "${newer:-0}" -gt 0 ]; then newest=false; else newest=true; fi
           echo "newest=$newest" >> "$GITHUB_OUTPUT"
+          alone=0
+          for status in queued in_progress waiting pending requested; do
+            for run in $(GH_TOKEN=$RUNS_TOKEN gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?status=$status&per_page=50" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" || true); do
+              count=$(GH_TOKEN=$RUNS_TOKEN gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" \
+                --jq '[.jobs[] | select(.name == "production alone" and .status != "completed")] | length' || echo 0)
+              alone=$((alone + ${count:-0}))
+            done
+          done
+          if [ "$newest" = true ] && [ "$alone" -eq 0 ]; then production=true; else production=false; fi
+          echo "production=$production" >> "$GITHUB_OUTPUT"
 
   # design.iff.day, built from the commit, and its pages as MDX in docs/.
   design:
@@ -354,10 +372,12 @@ jobs:
   # A main commit goes to production, beside staging: pending migrations
   # (destructive ones only when the run allows them), its Workers, then the live
   # checks. One deploy at a time, and the task leaves a commit main has moved
-  # past with code changes to the newer commit's run, so they land in order.
+  # past with code changes to the newer commit's run, so they land in order. A
+  # run that deploys production alone is named so that main's runs see it.
   production:
+    name: ${{ inputs.target == 'release' && !inputs.dry_run && 'production alone' || 'production' }}
     needs: result
-    if: ${{ !cancelled() && (inputs.target == 'main' || inputs.target == 'release') && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.newest == 'true' }}
+    if: ${{ !cancelled() && (inputs.target == 'main' || inputs.target == 'release') && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.production == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: production
@@ -382,8 +402,9 @@ jobs:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           repository: ${{ secrets.SOURCE_NAME }}
-      # A token that may only start the source's own workflow that moves the
-      # branch release, which the task starts once production runs the commit.
+      # A token that may only start workflows: the source's own, which moves the
+      # branch release once production runs the commit, and this one, for main's
+      # newest commit after a run that deploys production alone.
       - id: release
         if: ${{ !inputs.dry_run }}
         uses: actions/create-github-app-token@v3
@@ -391,13 +412,17 @@ jobs:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: IFF-Day
-          repositories: ${{ secrets.SOURCE_NAME }}
+          repositories: |
+            ${{ secrets.SOURCE_NAME }}
+            ${{ github.event.repository.name }}
           permission-metadata: read
           permission-actions: write
       - uses: 1password/install-cli-action@v4
       - env:
           GH_TOKEN: ${{ steps.setup.outputs.token }}
           RELEASE_WORKFLOW_TOKEN: ${{ steps.release.outputs.token }}
+          CI_REPOSITORY: ${{ github.repository }}
+          RUN_TARGET: ${{ inputs.target }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
