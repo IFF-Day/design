@@ -8,7 +8,8 @@ name: CI
 #
 # A main commit that passes is deployed to production and staging at once, and
 # rebuilds design.iff.day and docs/ here when it changes them. A run started by
-# hand for release deploys a commit to production alone; a push to release
+# hand for release deploys a commit to production alone, one for staging to
+# staging alone; a push to release
 # deploys nothing, so the run the relay starts for one does nothing. The deploy
 # secrets sit in the environments staging, production and design, which only
 # this repository's main branch can use.
@@ -20,10 +21,10 @@ on:
         description: Commit of the private repository
         required: true
       target:
-        description: What to run (main checks and deploys everywhere, release deploys production alone)
+        description: What to run (main checks and deploys everywhere; release or staging deploys only there)
         required: true
         type: choice
-        options: [main, release, pr]
+        options: [main, release, staging, pr]
       pr:
         description: Pull request number, for pr
         default: ''
@@ -55,9 +56,9 @@ env:
   NO_COLOR: '1'
 jobs:
   # A commit that already passed (on main or in its pull request) goes to
-  # production alone without being checked again.
+  # production or staging alone without being checked again.
   gate:
-    if: inputs.target == 'release' && github.actor != 'iffday[bot]'
+    if: (inputs.target == 'release' && github.actor != 'iffday[bot]') || inputs.target == 'staging'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -308,7 +309,7 @@ jobs:
   # run.
   staging:
     needs: result
-    if: ${{ !cancelled() && inputs.target == 'main' && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.newest == 'true' }}
+    if: ${{ !cancelled() && (inputs.target == 'main' || inputs.target == 'staging') && inputs.deploy && needs.result.outputs.passed == 'true' && needs.result.outputs.newest == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: staging
