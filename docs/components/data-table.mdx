@@ -22,7 +22,8 @@ With `subRows` the rows are a tree. A row with others under it stays a row, with
 
 ## States
 
-- `loading` draws skeleton rows (`loadingRows`, eight by default) under the real headings, so nothing moves when the rows arrive.
+- `loading` draws skeleton rows (`loadingRows`, eight by default) under the real headings, so nothing moves when the rows arrive. Rows read from a memo that is still pending get them without the flag.
+- A column’s `skeleton` draws its cells while loading: `Skeleton`s in the markup of the real cell, so a row of two lines loads as two lines. `loadingGroups` starts with a group’s heading, for rows that come in groups.
 - `busy` dims the rows while they are read again, and sets `aria-busy`.
 - `empty` is shown across the table when there is no row, such as an `Empty`.
 - `density="compact"` tightens the rows of a long list.
