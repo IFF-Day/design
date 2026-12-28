@@ -1,0 +1,22 @@
+---
+title: 'DatePicker'
+group: 'Controls'
+description: 'A date typed or picked from a calendar, and a date with a time.'
+---
+
+## A date
+
+`DatePicker` is typed into, in the reader’s own order, or picked from the calendar its button opens. The value is an ISO date, such as `2026-10-06`, and the empty string when there is none. What was typed is read on Enter or on leaving the field.
+
+<Example name="components/date-picker/date" />
+
+## A date and a time
+
+`DateTimeInput` is filled in one part at a time: a full part moves to the next, and the arrow keys change it. The clock has 24 hours. The value is a local time without a zone, `2026-10-06T18:00`; say which zone it is in beside the label.
+
+<Example name="components/date-picker/time" height={140} />
+
+## Usage
+
+- `min` and `max` take ISO dates too.
+- Pages never use a native date input: it looks different in each browser.

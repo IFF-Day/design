@@ -16,6 +16,10 @@ description: 'Rows of records in columns that sort, for the operations UI. Solid
 - `descFirst` sorts the largest first on the first press, as years and counts usually want.
 - `width` is a hint in any CSS length; columns without one share what is left.
 
+## Rows under rows
+
+With `subRows` the rows are a tree. A row with others under it stays a row, with its own link and controls, and a mark before its first cell folds them; they start open. Sorting orders the rows under one row among themselves. Use `groups` instead when the heading is not a record of its own, such as a country over its cities.
+
 ## States
 
 - `loading` draws skeleton rows (`loadingRows`, eight by default) under the real headings, so nothing moves when the rows arrive.

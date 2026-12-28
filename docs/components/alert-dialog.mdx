@@ -1,0 +1,17 @@
+---
+title: 'AlertDialog'
+group: 'Controls'
+description: 'A question before something that is hard to undo.'
+---
+
+## Example
+
+A question before something that is hard to undo. A press outside does not close it; Escape and Cancel do. While `onConfirm` runs its button is busy; the dialog closes once that went through, and stays open when it returns `false` or throws.
+
+<Example name="components/alert-dialog/basic" />
+
+## Usage
+
+- The title asks the question; `description` says what happens then.
+- `action` names what is done, such as Remove, never Yes or OK.
+- Anything with fields to fill in is a [Dialog](https://design.iff.day/components/dialog).

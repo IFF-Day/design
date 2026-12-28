@@ -6,7 +6,7 @@ description: 'Single-line inputs and Textarea, at the five control sizes buttons
 
 ## Example
 
-An input is a light grey rounded box without an outline. On focus it turns white, with a stronger border and a 3px focus ring; disabled, it fades to 45%. `Textarea` is the same Base UI Input rendered as a multi-line box, so `Field` and `Form` validate it too.
+An input is a light grey rounded box without an outline. On focus it turns white, with a stronger border and a 3px focus ring; disabled, it fades to 45%. `Textarea` is the same control as a multi-line box, so `Field` and `Form` validate it too.
 
 <Example name="components/input/basic" />
 
@@ -21,6 +21,16 @@ An input is a light grey rounded box without an outline. On focus it turns white
 `variant="prose"` turns a field into a writing surface: an input becomes a title at 24px (18px on phones) and a textarea a body at 16px with a line height of 1.75, its height set by `rows`. The article editor and the blog editor in the CMS use it.
 
 <Example name="components/input/prose" stage="fill" />
+
+## Passwords, numbers and codes
+
+`PasswordInput` has a button that shows what was typed. `NumberInput` hands over a number, or `null` when it is empty, and steps with its buttons or the arrow keys. `CodeInput` takes a code of a fixed length, one box a character, and accepts a pasted one. All three are Solid only.
+
+<Example name="components/input/password" height={140} />
+
+<Example name="components/input/number" height={140} />
+
+<Example name="components/input/code" height={140} />
 
 ## Usage
 

@@ -1,0 +1,17 @@
+---
+title: 'SegmentedControl'
+group: 'Controls'
+description: 'A few choices side by side, one of them on, such as a filter.'
+---
+
+## Example
+
+A few choices side by side, exactly one of them on. It suits a filter with up to about six short options; more, or longer ones, go in a [Select](https://design.iff.day/components/select). The chips wrap on a narrow screen.
+
+<Example name="components/segmented-control/basic" height={120} />
+
+## Usage
+
+- Give a filter an All option whose value is the empty string; pressing the chosen option does not turn it off.
+- The arrow keys move between the options, as in a group of radio buttons. Name the group with `aria-label`.
+- Links between pages are not a segmented control: use links with `aria-current`.
